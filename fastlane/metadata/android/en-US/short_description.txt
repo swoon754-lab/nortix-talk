@@ -1,0 +1,1 @@
+Serverless E2EE messenger over Tor, Bluetooth & Wi-Fi Mesh without phone number

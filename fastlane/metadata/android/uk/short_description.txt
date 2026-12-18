@@ -1,0 +1,1 @@
+Децентралізований E2EE месенджер із Tor та Wi-Fi/Bluetooth Mesh без SIM-карти

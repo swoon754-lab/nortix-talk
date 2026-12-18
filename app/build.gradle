@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+
+def ksProps = new Properties()
+def ksFile = rootProject.file('keystore.properties')
+if (ksFile.exists()) ksFile.withReader('UTF-8') { ksProps.load(it) }
+
+android {
+  namespace 'com.mnm.app'
+  compileSdk 34
+  defaultConfig {
+    applicationId "com.mnm.app"; minSdk 26; targetSdk 34; versionCode 126; versionName "1.26"
+    ndk { abiFilters "arm64-v8a", "armeabi-v7a", "x86_64" }
+  }
+  lint { abortOnError false }
+  dependenciesInfo { includeInApk = false; includeInBundle = false }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+
+  splits { abi { enable project.hasProperty('splitAbi'); reset(); include "arm64-v8a", "armeabi-v7a", "x86_64"; universalApk true } }
+  packaging { jniLibs { useLegacyPackaging = true } }
+
+  signingConfigs {
+    release {
+      if (ksFile.exists()) {
+        storeFile file(ksProps['storeFile'])
+        storePassword ksProps['storePassword']
+        keyAlias ksProps['keyAlias']
+        keyPassword ksProps['keyPassword']
+        v1SigningEnabled false
+        v2SigningEnabled true
+      }
+    }
+  }
+  buildTypes {
+    release {
+      if (ksFile.exists()) {
+        signingConfig signingConfigs.release
+      }
+      minifyEnabled true
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+  }
+}
+dependencies {
+  implementation 'io.github.webrtc-sdk:android:125.6422.06'
+  implementation 'androidx.appcompat:appcompat:1.6.1'
+  implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+  implementation 'info.guardianproject:tor-android:0.4.8.16'   // Tor built into the app (no Orbot needed)
+  implementation 'info.guardianproject:jtorctl:0.4.5.7'
+}

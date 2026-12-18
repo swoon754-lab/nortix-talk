@@ -1,0 +1,9 @@
+Nortix Talk is a free, serverless end-to-end encrypted messenger with built-in Tor, local Wi-Fi LAN Mesh, and Bluetooth Mesh networking.
+
+Key features:
+- No phone number, no SIM card, no account registration: cryptographic P-256 identity keys are generated locally on your device.
+- End-to-end encryption (Double Ratchet with forward secrecy, AES-256-GCM, ECDSA signatures).
+- Built-in Tor onion routing (no external Orbot installation required).
+- Works completely offline without internet via local Wi-Fi router LAN Mesh and Bluetooth Mesh.
+- Encrypted voice and video calls (P2P WebRTC), voice messages, photos, files, disappearing messages, view-once messages, groups, and channels.
+- Zero ads, zero analytics, zero trackers, zero proprietary SDKs.

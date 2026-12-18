@@ -1,0 +1,2 @@
+- Security hardening (APK Signature Scheme v2, network & storage hardening).
+- Improved Tor onion stability and local Wi-Fi LAN Mesh peer discovery.

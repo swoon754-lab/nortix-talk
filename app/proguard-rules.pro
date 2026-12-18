@@ -1,0 +1,13 @@
+-dontobfuscate
+-keep class com.mnm.app.** { *; }
+-keep class org.webrtc.** { *; }
+-keep class org.torproject.jni.** { *; }
+-keep class net.freehaven.tor.control.TorControlConnection { *; }
+-keep class net.freehaven.tor.control.EventHandler { *; }
+-keep class net.freehaven.tor.control.RawEventListener { *; }
+-keep class com.journeyapps.barcodescanner.DecoratedBarcodeView { *; }
+-keep class com.journeyapps.barcodescanner.BarcodeCallback { *; }
+-keep class com.journeyapps.barcodescanner.BarcodeResult { *; }
+-keep class com.google.zxing.** { *; }
+-dontwarn org.webrtc.**
+-dontwarn net.freehaven.tor.control.**
